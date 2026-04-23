@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #080808;
+  --bg2: #0f0f0f;
+  --gold: #c9a84c;
+  --gold-light: #e8c97b;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-border: rgba(201,168,76,0.25);
+  --text: #e8e2d4;
+  --text-dim: #8a8070;
+  --text-muted: #4a4440;
+  --white: #f5f0e8;
+  --card-bg: rgba(255,255,255,0.025);
+  --card-border: rgba(255,255,255,0.07);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none; /* Remplacé par notre TheCursor.vue */
+}
+
+section { padding: 120px 10vw; }
+@media (max-width: 900px) { section { padding: 80px 6vw; body { cursor: auto; } } }
+
+.section-header { display: flex; align-items: baseline; gap: 24px; margin-bottom: 72px; }
+.section-num { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--gold); }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 6vw, 72px); font-weight: 300; color: var(--white); letter-spacing: -1px; }
+.section-title em { font-style: italic; color: var(--gold); }
+.section-line { flex: 1; height: 1px; background: var(--card-border); }
+
+/* Animations utilitaires */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Boutons globaux */
+.btn-primary { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; padding: 18px 44px; background: var(--gold); color: #080808; text-decoration: none; border: none; cursor: none; transition: all .3s ease; font-weight: 500; display: inline-block; }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-outline { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; padding: 18px 44px; background: transparent; color: var(--text); text-decoration: none; border: 1px solid var(--card-border); cursor: none; transition: all .3s ease; display: inline-block; }
+.btn-outline:hover { border-color: var(--gold-border); color: var(--gold); transform: translateY(-2px); }
+
+/* Quand la modale est ouverte, on cache le curseur custom */
+body.modal-open .cursor-dot,
+body.modal-open .cursor-ring {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Et on force le retour du curseur classique sur toute la page */
+body.modal-open,
+body.modal-open * {
+  cursor: auto !important;
+}
